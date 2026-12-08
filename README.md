@@ -60,6 +60,8 @@ Random, possibly useful scripts.
 
 `has-hidden-utf8` - Returns a shell TRUE and a message if it finds hidden UTF-8 characters in a file.
 
+`review-ssh-public-keys` - Reviews SSH public keys for weak algorithms.
+
 `show-hidden-utf8` - Returns a shell TRUE and prints any matching lines, with the hidden UTF-8 characters converted to `--HIDE--`.
 
 ### system utilities
