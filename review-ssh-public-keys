@@ -6,6 +6,7 @@
 function review_line {
 	FILE="$1"
 	LINE="$2"
+
 	WEAK="no"
 	REASON=""
 
@@ -15,13 +16,13 @@ function review_line {
 	case "$ALGO" in
 		ED25519)
 			WEAK="yes"
-			REASON="256-bit elliptical curve"
+			REASON="256-bit elliptical curve ($ALGO)"
 			;;
 
 		ECDSA)
 			if [ "$BITS" -eq "256" ] ; then
 				WEAK="yes"
-				REASON="256-bit elliptical curve"
+				REASON="256-bit elliptical curve ($ALGO)"
 			fi
 			;;
 
