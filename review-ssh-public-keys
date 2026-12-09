@@ -11,7 +11,7 @@ function review_line {
 	REASON=""
 
 	BITS=$(echo "$LINE" | cut -f 1 -d ' ')
-	ALGO=$(echo "$LINE" | cut -f 4 -d ' ' | sed -E 's/[()]//g')
+	ALGO=$(echo "$LINE" | sed -E 's/^.* [(]([^()]+)[)]$/\1/')
 
 	case "$ALGO" in
 		ED25519)
