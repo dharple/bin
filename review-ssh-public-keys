@@ -4,70 +4,70 @@
 #
 
 function review_line {
-	FILE="$1"
-	LINE="$2"
+    FILE="$1"
+    LINE="$2"
 
-	WEAK="no"
-	REASON=""
+    WEAK="no"
+    REASON=""
 
-	BITS=$(echo "$LINE" | cut -f 1 -d ' ')
-	ALGO=$(echo "$LINE" | sed -E 's/^.* [(]([^()]+)[)]$/\1/')
+    BITS=$(echo "$LINE" | cut -f 1 -d ' ')
+    ALGO=$(echo "$LINE" | sed -E 's/^.* [(]([^()]+)[)]$/\1/')
 
-	case "$ALGO" in
-		ED25519)
-			WEAK="yes"
-			REASON="256-bit elliptical curve ($ALGO)"
-			;;
+    case "$ALGO" in
+        ED25519)
+            WEAK="yes"
+            REASON="256-bit elliptical curve ($ALGO)"
+            ;;
 
-		ECDSA)
-			if [ "$BITS" -eq "256" ] ; then
-				WEAK="yes"
-				REASON="256-bit elliptical curve ($ALGO)"
-			fi
-			;;
+        ECDSA)
+            if [ "$BITS" -eq "256" ] ; then
+                WEAK="yes"
+                REASON="256-bit elliptical curve ($ALGO)"
+            fi
+            ;;
 
-		RSA)
-			if [ "$BITS" -lt "3072" ] ; then
-				WEAK="yes"
-				REASON="RSA less than 3072 bits"
-			fi
-			;;
+        RSA)
+            if [ "$BITS" -lt "3072" ] ; then
+                WEAK="yes"
+                REASON="RSA less than 3072 bits"
+            fi
+            ;;
 
-		DSA)
-			WEAK="yes"
-			REASON="DSA"
-			;;
+        DSA)
+            WEAK="yes"
+            REASON="DSA"
+            ;;
 
-		*)
-			;;
-	esac
+        *)
+            ;;
+    esac
 
-	echo -n "$FILENAME: "
+    echo -n "$FILENAME: "
 
-	if [ "$WEAK" = "yes" ] ; then
-		echo "WEAK: $REASON"
-	else
-		echo "OK: $ALGO, $BITS bits"
-	fi
+    if [ "$WEAK" = "yes" ] ; then
+        echo "WEAK: $REASON"
+    else
+        echo "OK: $ALGO, $BITS bits"
+    fi
 }
 
 SSH_DIR="$HOME/.ssh"
 
 if [ -d "$SSH_DIR" ] ; then
-	find "$SSH_DIR" -type f -name '*.pub' | while read -r FILENAME ; do
-		LINE=$(ssh-keygen -l -f "$FILENAME")
-		review_line "$FILE" "$LINE"
-	done
+    find "$SSH_DIR" -type f -name '*.pub' | while read -r FILENAME ; do
+        LINE=$(ssh-keygen -l -f "$FILENAME")
+        review_line "$FILE" "$LINE"
+    done
 fi
 
 AUTHORIZED_KEYS="$SSH_DIR/authorized_keys"
 COUNT=0
 
 if [ -f "$AUTHORIZED_KEYS" ] ; then
-	ssh-keygen -l -f "$AUTHORIZED_KEYS" | while read -r LINE ; do
-		COUNT=$((COUNT+1))
-		FILENAME="$AUTHORIZED_KEYS:$COUNT"
+    ssh-keygen -l -f "$AUTHORIZED_KEYS" | while read -r LINE ; do
+        COUNT=$((COUNT+1))
+        FILENAME="$AUTHORIZED_KEYS:$COUNT"
 
-		review_line "$FILE" "$LINE"
-	done
+        review_line "$FILE" "$LINE"
+    done
 fi

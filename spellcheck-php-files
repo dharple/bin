@@ -14,15 +14,15 @@
 set -e
 
 if [ -z "$1" ] ; then
-	FILELIST=$(find . -name '*.php' -not -path '*/vendor/*' -not -path '*/var/cache/*')
+    FILELIST=$(find . -name '*.php' -not -path '*/vendor/*' -not -path '*/var/cache/*')
 else
-	FILELIST=$*
+    FILELIST=$*
 fi
 
 FILELISTCOUNT=$(echo "$FILELIST" | wc -w)
 
 echo "Checking $FILELISTCOUNT files"
 for i in $FILELIST ; do
-	echo "$i"
-	aspell --mode=ccpp -c "$i"
+    echo "$i"
+    aspell --mode=ccpp -c "$i"
 done

@@ -16,11 +16,11 @@
 sync
 git gc
 if [ -x ./fix-perms ] ; then
-	./fix-perms
+    ./fix-perms
 fi
 
 REMOTE=$(git config --get remote.origin.url)
 if [ -d "$REMOTE" ] ; then
-	cd "$REMOTE"
-	git gc
+    cd "$REMOTE"
+    git gc
 fi

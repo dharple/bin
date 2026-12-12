@@ -11,7 +11,7 @@
 #
 
 if [ -x /usr/games/fortune ] ; then
-	/usr/games/fortune
+    /usr/games/fortune
 else
-	echo "Will you stop that?!"
+    echo "Will you stop that?!"
 fi

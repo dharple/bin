@@ -15,26 +15,26 @@ set -e
 
 DPKG=$(command -v dpkg)
 if [ -z "$DPKG" ] ; then
-	echo "This needs to run on a Debian system"
-	exit 1
+    echo "This needs to run on a Debian system"
+    exit 1
 fi
 
 BASE=/usr/share/backgrounds
 
 find $BASE -maxdepth 1 -mindepth 1 -type f | while read -r FILENAME ; do
-	FILEONLY=$(basename "$FILENAME")
-	PACKAGE=$(dpkg -S "$FILENAME" | cut -f 1 -d :)
+    FILEONLY=$(basename "$FILENAME")
+    PACKAGE=$(dpkg -S "$FILENAME" | cut -f 1 -d :)
 
-	if [ -z "$PACKAGE" ] ; then
-		echo "Could not find a package for: $FILENAME"
-		continue
-	fi
+    if [ -z "$PACKAGE" ] ; then
+        echo "Could not find a package for: $FILENAME"
+        continue
+    fi
 
-	TARGET=$(echo "$PACKAGE" | tr '-' '/')
+    TARGET=$(echo "$PACKAGE" | tr '-' '/')
 
-	mkdir -p "$TARGET"
-	echo "cp $FILENAME $TARGET/"
-	cp --archive --reflink=auto "$FILENAME" "$TARGET"/"$FILEONLY"
+    mkdir -p "$TARGET"
+    echo "cp $FILENAME $TARGET/"
+    cp --archive --reflink=auto "$FILENAME" "$TARGET"/"$FILEONLY"
 done
 
 echo "done"

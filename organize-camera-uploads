@@ -16,12 +16,12 @@ echo "Organize this directory?  Type 'yes' to continue."
 read CHECK
 
 if [ "$CHECK" != "yes" ] ; then
-	exit 0
+    exit 0
 fi
 
 for PREFIX in $(find . -maxdepth 1 -mindepth 1 -type f | cut -f 1-2 -d - | sort | uniq) ; do
-	DIR=$(echo "$PREFIX" | sed -e's@-@/@')
-	echo ----------------------------------------------------
-	mkdir -p "$DIR"
-	mv -iv "$PREFIX"-* "$DIR"
+    DIR=$(echo "$PREFIX" | sed -e's@-@/@')
+    echo ----------------------------------------------------
+    mkdir -p "$DIR"
+    mv -iv "$PREFIX"-* "$DIR"
 done

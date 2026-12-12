@@ -21,5 +21,5 @@ FILELISTCOUNT=$(echo "$FILELIST" | wc -w)
 
 echo "Checking $FILELISTCOUNT files"
 for i in $FILELIST ; do
-	php -d display_errors=on -d error_reporting="$ERROR" -l "$i" > /dev/null
+    php -d display_errors=on -d error_reporting="$ERROR" -l "$i" > /dev/null
 done

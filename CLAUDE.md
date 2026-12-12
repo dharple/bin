@@ -18,7 +18,7 @@ This repo is public. Don't commit anything machine- or user-specific: no hostnam
 
 - **Languages:** POSIX `sh` (`#!/bin/sh -e`), `bash` (`#!/usr/bin/env bash`), or PHP CLI (`#!/usr/bin/env php`). Use the simplest one that does the job. New files must be executable (`chmod +x`).
 - **Header:** every script begins with a short comment describing what it does, followed by the `Legal Stuff` copyright block pointing at `LICENSE` (BSD 2-Clause). Copy the header from an existing script of the same language.
-- **Style:** shell scripts indent with tabs. PHP uses 4 spaces and ends with the `// vim:ai:cin:et:ts=4:sw=4:fo+=or` modeline.
+- **Style:** indent with 4 spaces (see `.editorconfig`). The tabs in `gitr`'s usage heredoc are intentional, since they're part of the output. PHP scripts end with the `// vim:ai:cin:et:ts=4:sw=4:fo+=or` modeline.
 - **Git subcommands:** scripts named `git-<name>` work as `git <name>` once on `$PATH`. `gitr` runs a git (or `composer`/`npm`/`symfony`) command in every repo under the current directory, up to 5 levels deep, skipping `vendor/` and dot directories. A repo can opt out with `gitr skip enable`, which creates `.git/skip-gitr`.
 - **Shared code:** `has-hidden-utf8` and `show-hidden-utf8` run `build-hidden-utf8-pcre` from their own directory (`__DIR__`) to get their regex. Keep these three scripts together and keep the generator's output format stable.
 - **README.md** is the index of scripts, grouped by category. Add or update an entry there whenever a script is added, renamed, or changes behavior.

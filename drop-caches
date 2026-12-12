@@ -13,9 +13,9 @@
 TARGET=/proc/sys/vm/drop_caches
 
 if [ -f "$TARGET" ] ; then
-	sync
-	echo 3 > "$TARGET"
+    sync
+    echo 3 > "$TARGET"
 else
-	echo "Can't drop caches on this system"
-	exit 1
+    echo "Can't drop caches on this system"
+    exit 1
 fi
